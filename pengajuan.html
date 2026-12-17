@@ -280,6 +280,20 @@
             });
         }
 
+        async function loadKsm() {
+    const select = document.getElementById('pemberiPersetujuan');
+    const { data, error } = await supabaseClient.from('ksm').select('nama').order('nama');
+    if (error) { alert('Gagal memuat KSM: ' + error.message); return; }
+
+    select.innerHTML = '<option value="">-- Pilih KSM yang Dituju --</option>';
+    data.forEach(k => select.add(new Option('Ketua KSM ' + k.nama, 'Ketua KSM ' + k.nama)));
+
+    if (currentUserProfile.lokasi_gedung !== 'Paviliun') {
+        select.value = 'Ketua KSM ' + currentUserProfile.ksm;
+        select.disabled = true;
+    }
+}
+        
         function tambahBarisEbm() {
             const container = document.getElementById('ebmContainer');
             const row = document.createElement('div');
