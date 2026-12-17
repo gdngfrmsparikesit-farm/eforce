@@ -241,7 +241,7 @@
             document.getElementById('tabNav').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        function renderAllTabs() {
+            function renderAllTabs() {
             document.getElementById('tab-ringkasan').innerHTML = renderRingkasan();
             document.getElementById('tab-step1').innerHTML = renderStep1();
             document.getElementById('tab-step2').innerHTML = renderStep2();
@@ -258,6 +258,21 @@
 
             const form = document.getElementById('actionForm');
             if (form) {
+                // Isi ulang form Anggota PFT dengan data sebelumnya
+                const df = pengajuan.data_farmasi || {};
+                const isian = {
+                    inputKeterangan: df.keterangan_obat, inputJenis: df.jenis_obat,
+                    inputNamaObat: df.nama_obat, inputHarga: df.harga_obat,
+                    inputKategori: df.kategori_obat, inputKronis: df.is_kronis,
+                    inputAlternatif: df.obat_alternatif, inputHargaAlternatif: df.harga_alternatif
+                };
+                Object.entries(isian).forEach(([id, nilai]) => {
+                    const el = document.getElementById(id);
+                    if (el && nilai) el.value = nilai;
+                });
+                const radio = document.querySelector(`input[name="infoKeamanan"][value="${df.info_keamanan}"]`);
+                if (radio) radio.checked = true;
+
                 form.addEventListener('submit', handleApprove);
                 const rejectBtn = document.getElementById('rejectBtn');
                 if (rejectBtn) rejectBtn.addEventListener('click', handleReject);
@@ -331,11 +346,16 @@
             });
             html += `</div></div>`;
 
-            const last = riwayat[riwayat.length - 1];
-            if (last?.aksi === 'reject') {
-                const alasan = String(last.catatan || '-').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-                html += `<div class="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-4 text-sm text-red-800">
-                    <b>Dikembalikan oleh ${last.role.replace(/_/g, ' ').toUpperCase()}:</b> ${alasan}
+                        const mulai = riwayat.map(r => r.aksi).lastIndexOf('reject');
+            if (mulai !== -1) {
+                const aman = t => String(t || '-').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                html += `<div class="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-4 text-sm text-gray-800">
+                    <div class="font-bold text-red-700 mb-2">Penolakan terakhir dan tindak lanjutnya</div>
+                    ${riwayat.slice(mulai).map(r => `
+                        <div class="mb-1">${r.aksi === 'reject' ? '❌' : '✅'}
+                            <b>${aman(r.role).replace(/_/g, ' ').toUpperCase()}:</b> ${aman(r.catatan)}
+                        </div>`).join('')}
+                    <div class="mt-2"><b>Kriteria restriksi:</b> ${aman(pengajuan.kriteria_restriksi)}</div>
                 </div>`;
             }
 
