@@ -348,7 +348,7 @@
                 const tgl = item.tanggal_pengajuan;
                 if (dari && tgl < dari) return false;
                 if (sampai && tgl > sampai) return false;
-                if (ksm && item.pengaju?.ksm !== ksm) return false;
+                if (ksm && item.ksm !== ksm) return false;
                 return true;
             });
             currentPage = 1;
@@ -386,7 +386,7 @@
                             <div class="text-xs text-gray-400 whitespace-nowrap">${new Date(item.tanggal_pengajuan).toLocaleDateString('id-ID')}</div>
                         </td>
                         <td class="p-3 font-medium">${item.nama_obat}</td>
-                        <td class="p-3 whitespace-nowrap">${item.pengaju?.ksm || '-'}</td>
+                        <td class="p-3 whitespace-nowrap">${item.ksm || '-'}</td>
                         <td class="p-3">${getStatusBadge(item.status)}</td>
                         <td class="p-3">
                             <button class="text-rsud hover:underline text-sm font-medium whitespace-nowrap" onclick="lihatDetail('${item.id}')">
@@ -464,7 +464,7 @@
                 'No': index + 1,
                 'Tanggal Pengajuan': new Date(item.tanggal_pengajuan).toLocaleDateString('id-ID'),
                 'Nama Obat': item.nama_obat,
-                'KSM': item.pengaju?.ksm || '-',
+                'KSM': item.ksm || '-',
                 'Pemberi Persetujuan': item.pemberi_persetujuan || '-',
                 'Alasan Pengajuan': item.alasan_pengajuan || '-',
                 'Status': item.status.replace(/_/g, ' ').toUpperCase(),
@@ -507,7 +507,7 @@
                     <input type="checkbox" class="modal-checkbox w-4 h-4" value="${item.id}" onchange="updateSelectedCount()">
                     <div class="flex-1 text-sm">
                         <div class="font-medium text-gray-800">${item.nama_obat}</div>
-                        <div class="text-xs text-gray-500">${new Date(item.tanggal_pengajuan).toLocaleDateString('id-ID')} • ${item.pengaju?.ksm || '-'}</div>
+                        <div class="text-xs text-gray-500">${new Date(item.tanggal_pengajuan).toLocaleDateString('id-ID')} • ${item.ksm || '-'}</div>
                     </div>
                 </label>
             `).join('');
