@@ -252,7 +252,7 @@
                         <td class="center">${idx + 1}</td>
                         <td>${formatTanggal(item.tanggal_pengajuan)}</td>
                         <td><strong>${esc(item.nama_obat)}</strong></td>
-                        <td>${esc(item.pengaju?.ksm || '-')}</td>
+                        <td>${esc(item.ksm || '-')}</td>
                         <td>${esc(item.pemberi_persetujuan || '-')}</td>
                         <td class="center"><span class="status-badge ${statusInfo.cls}">${statusInfo.label}</span></td>
                     </tr>
@@ -357,7 +357,7 @@
                             <tr><td class="label">EBM & PPK/Konsensus</td><td class="value">${ebmHtml}</td></tr>
                             <tr><td class="label">Alasan Pengajuan</td><td class="value">${esc(p.alasan_pengajuan)}</td></tr>
                             <tr><td class="label">Pemberi Persetujuan</td><td class="value">${esc(p.pemberi_persetujuan)}</td></tr>
-                            <tr><td class="label">KSM Pengaju</td><td class="value">${esc(p.pengaju?.ksm || '-')}</td></tr>
+                            <tr><td class="label">KSM Pengaju</td><td class="value">${esc(p.ksm || '-')}</td></tr>
                             <tr><td class="label">Diajukan Oleh</td><td class="value">${esc(logAdmin?.user?.nama_lengkap || p.pengaju?.nama_lengkap || '-')}</td></tr>
                         </table>
                     </div>
