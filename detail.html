@@ -308,7 +308,7 @@
                     </div>
                     <div class="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
                         <div class="text-xs text-emerald-700 uppercase font-semibold mb-1">KSM Pengaju</div>
-                        <div class="text-sm font-bold text-gray-800">${esc(pengajuan.pengaju?.ksm || '-')}</div>
+                        <div class="text-sm font-bold text-gray-800">${esc(pengajuan.ksm || '-')}</div>
                     </div>
                     <div class="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
                         <div class="text-xs text-emerald-700 uppercase font-semibold mb-1">Status</div>
@@ -528,7 +528,7 @@
                 </div>
                 ${fieldRow('Alasan Pengajuan', pengajuan.alasan_pengajuan)}
                 ${fieldRow('Pemberi Persetujuan', pengajuan.pemberi_persetujuan)}
-                ${fieldRow('KSM Pengaju', pengajuan.pengaju?.ksm)}
+                ${fieldRow('KSM Pengaju', pengajuan.ksm)}
                 ${fieldRow('Diajukan Oleh', pengajuan.pengaju?.nama_lengkap)}
             `;
         }
