@@ -277,6 +277,13 @@
                     document.getElementById('ajukanBtn').style.display = 'none';
                 }
             }
+
+            // Isi filter KSM dari database
+            const { data: daftarKsm } = await supabaseClient.from('ksm').select('nama').order('nama');
+            const filter = document.getElementById('filterKsm');
+            filter.innerHTML = '<option value="">Semua KSM</option>';
+            (daftarKsm || []).forEach(k => filter.add(new Option(k.nama, k.nama)));
+
             renderSkeleton();
             fetchPengajuan();
         }
