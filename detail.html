@@ -315,11 +315,9 @@
                     <div class="flex items-center justify-between gap-1">
             `;
             STEPS.forEach((s, idx) => {
-                const stepLog = riwayat.find(r => r.role === roleFromStep(s.key) && r.aksi === 'approve');
-                let cls = 'inactive';
-                let inner = s.key;
-                if (stepLog) { cls = 'done'; inner = '✓'; }
-                else if (s.key === step && !stepLog) { cls = 'active'; }
+                const done = s.key < step;
+                const cls = done ? 'done' : (s.key === step ? 'active' : 'inactive');
+                const inner = done ? '✓' : s.key;
                 
                 html += `
                     <div class="flex flex-col items-center flex-1">
@@ -327,11 +325,19 @@
                         <div class="text-[10px] text-gray-600 text-center mt-1 leading-tight hidden sm:block">${s.label}</div>
                     </div>
                 `;
-                if (idx < STEPS.length - 1) {
-                    html += `<div class="flex-1 h-0.5 ${stepLog ? 'bg-green-400' : 'bg-gray-300'} mb-5"></div>`;
+            if (idx < STEPS.length - 1) {
+                    html += `<div class="flex-1 h-0.5 ${done ? 'bg-green-400' : 'bg-gray-300'} mb-5"></div>`;
                 }
             });
             html += `</div></div>`;
+
+            const last = riwayat[riwayat.length - 1];
+            if (last?.aksi === 'reject') {
+                const alasan = String(last.catatan || '-').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                html += `<div class="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-4 text-sm text-red-800">
+                    <b>Dikembalikan oleh ${last.role.replace(/_/g, ' ').toUpperCase()}:</b> ${alasan}
+                </div>`;
+            }
 
             if (isMyTurn) {
                 html += `
