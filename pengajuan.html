@@ -344,7 +344,20 @@
                 btn.disabled = false;
                 return;
             }
-            const selectedObatNama = tomSelectInstance.getOption(selectedObatId).dataset.nama;
+            const { data: obatDipilih, error: errObat } = await supabaseClient
+         .from('master_obat')
+         .select('nama_generik')
+         .eq('id', selectedObatId)
+         .single();
+
+         if (errObat || !obatDipilih) {
+            errorMsg.textContent = 'Nama obat tidak terbaca. Pilih ulang obatnya.';
+            errorMsg.classList.remove('hidden');
+            btn.textContent = 'Kirim Pengajuan';
+            btn.disabled = false;
+            return;
+           }
+        const selectedObatNama = obatDipilih.nama_generik;
 
             // 4. Susun Payload
             const payload = {
